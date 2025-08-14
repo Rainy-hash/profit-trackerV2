@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Tracker</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <h1>Profit Tracker:</h1>
+    <form method="post">
+        <input type="number" inputmode="numeric" name="avg-cost" step="0.01" min="0.01" required placeholder="Average Cost Per Unit">
+        <input type="number" inputmode="numeric" name="quantity" step="0.01" min="0.01" required placeholder="Amount Owned">
+        <input type="number" inputmode="numeric" name="current-price" step="0.01" min="0.01"required placeholder="Current Price Per Unit">
+        <button type="submit">Click here!</button>
+        {% if profit is not none and percentage_gain is not none %}
+            <p>Profit: {{ profit }}</p>
+            <p>Percentage Gain: {{ percentage_gain }}%</p>
+        {% endif %}
+    </form>
+</body>
+</html>
